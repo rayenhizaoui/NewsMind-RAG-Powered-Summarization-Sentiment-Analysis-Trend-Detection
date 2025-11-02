@@ -1,0 +1,138 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <title>Rapport de Nettoyage LLM</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+            .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+            h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+            h2 { color: #34495e; margin-top: 30px; }
+            .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0; }
+            .stat-card { background: #ecf0f1; padding: 20px; border-radius: 8px; border-left: 4px solid #3498db; }
+            .stat-value { font-size: 2em; font-weight: bold; color: #2c3e50; }
+            .stat-label { color: #7f8c8d; margin-top: 5px; }
+            .example { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+            .original { background: #fff3cd; }
+            .cleaned { background: #d4edda; }
+            .warning { background: #f8d7da; }
+            .ok { background: #d4edda; }
+            table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+            th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+            th { background: #3498db; color: white; }
+            tr:hover { background: #f5f5f5; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🧠 Rapport de Nettoyage avec LLM</h1>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">100</div>
+                    <div class="stat-label">Exemples nettoyés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1</div>
+                    <div class="stat-label">Exemples OK</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">69.2/100</div>
+                    <div class="stat-label">Score moyen documents</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">74.1/100</div>
+                    <div class="stat-label">Score moyen résumés</div>
+                </div>
+            </div>
+            
+            <h2>📊 Distribution des Méthodes de Nettoyage</h2>
+            <table>
+                <tr>
+                    <th>Méthode</th>
+                    <th>Nombre d'exemples</th>
+                    <th>Pourcentage</th>
+                </tr>
+                <tr><td>llm_full</td><td>52</td><td>52.0%</td></tr><tr><td>llm_partial</td><td>36</td><td>36.0%</td></tr><tr><td>basic_fallback</td><td>12</td><td>12.0%</td></tr>
+            </table>
+            
+            <h2>🔍 Exemples de Nettoyage (5 premiers)</h2>
+    
+            <div class="example warning">
+                <h3>Exemple 1 - Status: WARNING</h3>
+                <p><strong>Document original (1708 chars):</strong><br>
+                National Archives 
+ 
+ Yes, it’s that time again, folks. It’s the first Friday of the month, when for one ever-so-brief moment the interests of Wall Street, Washington and Main Street are all aligned o...</p>
+                <p><strong>Document nettoyé LLM (56 chars):</strong><br>
+                national archives yes, it s that time again, folks. it s...</p>
+                <p><strong>Score d'amélioration:</strong> 74.5/100</p>
+                <p><strong>Anomalies:</strong> HIGH_REPETITION</p>
+                <hr>
+                <p><strong>Résumé original:</strong><br>– The unemployment rate dropped to 8.2% last month, but the economy only added 120,000 jobs, when 203,000 new jobs had been predicted, according to to...</p>
+                <p><strong>Résumé nettoyé LLM:</strong><br>the unemployment rate dropped to 8.2 last month, but the economy only added 120,000 jobs, when 203,000 new jobs had been predicted, according to today...</p>
+            </div>
+        
+            <div class="example warning">
+                <h3>Exemple 2 - Status: WARNING</h3>
+                <p><strong>Document original (5353 chars):</strong><br>
+                LOS ANGELES (AP) — In her first interview since the NBA banned her estranged husband, Shelly Sterling says she will fight to keep her share of the Los Angeles Clippers and plans one day to divorce Don...</p>
+                <p><strong>Document nettoyé LLM (5216 chars):</strong><br>
+                los angeles ap in her first interview since the nba banned her estranged husband, shelly sterling says she will fight to keep her share of the los angeles clippers and plans one day to divorce donald ...</p>
+                <p><strong>Score d'amélioration:</strong> 64.2/100</p>
+                <p><strong>Anomalies:</strong> HIGH_REPETITION</p>
+                <hr>
+                <p><strong>Résumé original:</strong><br>– Shelly Sterling plans "eventually" to divorce her estranged husband Donald, she tells Barbara Walters at ABC News. As for her stake in the Los Angel...</p>
+                <p><strong>Résumé nettoyé LLM:</strong><br>"I'm a little confused about the situation. I'm a little confused about the situation. I'm a little confused about the situation. I'm...</p>
+            </div>
+        
+            <div class="example warning">
+                <h3>Exemple 3 - Status: WARNING</h3>
+                <p><strong>Document original (8010 chars):</strong><br>
+                GAITHERSBURG, Md. (AP) — A small, private jet has crashed into a house in Maryland's Montgomery County on Monday, killing at least three people on board, authorities said. 
+ 
+ Preliminary information ...</p>
+                <p><strong>Document nettoyé LLM (7763 chars):</strong><br>
+                gaithersburg, md. ap a small, private jet has crashed into a house in maryland's montgomery county on monday, killing at least three people on board, authorities said. preliminary information indicate...</p>
+                <p><strong>Score d'amélioration:</strong> 62.5/100</p>
+                <p><strong>Anomalies:</strong> HIGH_REPETITION</p>
+                <hr>
+                <p><strong>Résumé original:</strong><br>– A twin-engine Embraer jet that the FAA describes as "on approach to Runway 14" at the Montgomery County Airpark in Gaithersburg, Maryland, crashed i...</p>
+                <p><strong>Résumé nettoyé LLM:</strong><br>a twin-engine embraer jet that the faa describes as "on approach to runway 14" at the montgomery county airpark in gaithersburg, maryland, crashed int...</p>
+            </div>
+        
+            <div class="example warning">
+                <h3>Exemple 4 - Status: WARNING</h3>
+                <p><strong>Document original (5506 chars):</strong><br>
+                Tucker Carlson Exposes His Own Sexism on Twitter (Updated) 
+ 
+ Tucker Carlson has done some good work in the past… His site, The Daily Caller, is a frequent stop of mine and many other Conservatives. ...</p>
+                <p><strong>Document nettoyé LLM (5249 chars):</strong><br>
+                tucker carlson exposes his own sexism on twitter updated tucker carlson has done some good work in the past his site, the daily caller, is a frequent stop of mine and many other conservatives. they we...</p>
+                <p><strong>Score d'amélioration:</strong> 62.9/100</p>
+                <p><strong>Anomalies:</strong> HIGH_REPETITION</p>
+                <hr>
+                <p><strong>Résumé original:</strong><br>– Tucker Carlson is in deep doodoo with conservative women after an ill-advised tweet referencing Sarah Palin that he posted, then removed, Monday nig...</p>
+                <p><strong>Résumé nettoyé LLM:</strong><br>tucker carlson is in deep doodoo with conservative women...</p>
+            </div>
+        
+            <div class="example warning">
+                <h3>Exemple 5 - Status: WARNING</h3>
+                <p><strong>Document original (4588 chars):</strong><br>
+                A man accused of removing another man's testicle during a meeting in a Port Macquarie motel room has pleaded guilty to a string of charges. 
+ 
+ Allan George Matthews, 57, appeared in Port Macquarie Lo...</p>
+                <p><strong>Document nettoyé LLM (4430 chars):</strong><br>
+                a man accused of removing another man's testicle during a meeting in a port macquarie motel room has pleaded guilty to a string of charges. allan george matthews, 57, appeared in port macquarie local ...</p>
+                <p><strong>Score d'amélioration:</strong> 61.7/100</p>
+                <p><strong>Anomalies:</strong> HIGH_REPETITION</p>
+                <hr>
+                <p><strong>Résumé original:</strong><br>– What are the three most horrifying words in the English language? Wrong. The correct answer is "amateur testicle surgery." The BBC reports 56-year-o...</p>
+                <p><strong>Résumé nettoyé LLM:</strong><br>what are the three most horrifying words in the english language? wrong. the correct answer is...</p>
+            </div>
+        
+        </div>
+    </body>
+    </html>
+    

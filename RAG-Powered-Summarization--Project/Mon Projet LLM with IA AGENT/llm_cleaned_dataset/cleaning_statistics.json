@@ -1,0 +1,15 @@
+{
+  "total_processed": 100,
+  "successfully_cleaned": 100,
+  "success_rate": 100.0,
+  "anomalies_detected": 99,
+  "avg_doc_improvement": 69.18371603767012,
+  "avg_sum_improvement": 74.05532654477935,
+  "cleaning_methods": {
+    "llm_full": 52,
+    "llm_partial": 36,
+    "basic_fallback": 12
+  },
+  "llm_applied": true,
+  "model_type": "local"
+}

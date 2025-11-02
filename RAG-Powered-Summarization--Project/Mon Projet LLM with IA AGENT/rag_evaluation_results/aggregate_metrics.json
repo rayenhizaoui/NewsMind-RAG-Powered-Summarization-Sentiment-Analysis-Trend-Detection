@@ -1,0 +1,13 @@
+{
+  "avg_precision_at_k": 0.7,
+  "avg_retrieval_score": 3.6339285714285716,
+  "avg_search_time": 0.0022152423858642577,
+  "avg_generation_time": 4.80598783493042,
+  "avg_total_time": 4.808203077316284,
+  "avg_rouge1": 0.043238898069211204,
+  "avg_rouge2": 0.003120794088487676,
+  "avg_rougeL": 0.0333173387700766,
+  "avg_bleu": 0.0013744688773648548,
+  "avg_word_overlap": 0.039760544028118086,
+  "success_rate": 1.0
+}

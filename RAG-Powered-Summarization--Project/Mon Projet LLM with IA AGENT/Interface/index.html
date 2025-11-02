@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent RAG - Test</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Agent RAG - Interface de Test</h1>
+        <p>Posez une question à l'agent RAG basé sur le dataset complet.</p>
+        
+        <div class="chat-box">
+            <div id="chat-history" class="chat-history">
+                <!-- Les messages apparaîtront ici -->
+            </div>
+            <form id="question-form" class="chat-input">
+                <input type="text" id="question-input" placeholder="Posez votre question ici..." autocomplete="off">
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+        <div id="loading-indicator" class="loading" style="display: none;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

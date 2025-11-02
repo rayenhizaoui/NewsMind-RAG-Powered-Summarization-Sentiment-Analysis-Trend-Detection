@@ -1,0 +1,16 @@
+{
+  "total_examples": 100,
+  "document_stats": {
+    "avg_sentences": 77.86,
+    "avg_words": 1923.64,
+    "min_words": 82,
+    "max_words": 10349
+  },
+  "summary_stats": {
+    "avg_sentences": 9.67,
+    "avg_words": 239.58,
+    "min_words": 91,
+    "max_words": 430
+  },
+  "compression_ratio": 8.029217797812839
+}

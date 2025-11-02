@@ -1,0 +1,401 @@
+
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rapport d'Analyse - Dataset Multi-News</title>
+        <style>
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+            h1 {
+                color: #2c3e50;
+                text-align: center;
+                border-bottom: 3px solid #3498db;
+                padding-bottom: 10px;
+            }
+            h2 {
+                color: #34495e;
+                margin-top: 30px;
+                border-left: 5px solid #3498db;
+                padding-left: 10px;
+            }
+            .stat-card {
+                background: white;
+                border-radius: 8px;
+                padding: 20px;
+                margin: 15px 0;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .stat-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+                margin: 20px 0;
+            }
+            .stat-item {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+            }
+            .stat-value {
+                font-size: 2em;
+                font-weight: bold;
+                margin: 10px 0;
+            }
+            .stat-label {
+                font-size: 0.9em;
+                opacity: 0.9;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 20px 0;
+                background: white;
+            }
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #ddd;
+            }
+            th {
+                background-color: #3498db;
+                color: white;
+            }
+            tr:hover {
+                background-color: #f5f5f5;
+            }
+            img {
+                max-width: 100%;
+                height: auto;
+                margin: 20px 0;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            .image-container {
+                background: white;
+                padding: 20px;
+                border-radius: 8px;
+                margin: 20px 0;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>📊 Rapport d'Analyse Complet - Dataset Multi-News</h1>
+        
+        <div class="stat-card">
+            <h2>📈 Vue d'Ensemble</h2>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Nombre d'Exemples</div>
+                    <div class="stat-value">10,000</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Mots Moy. Documents</div>
+                    <div class="stat-value">2054</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Mots Moy. Résumés</div>
+                    <div class="stat-value">251</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Ratio Compression</div>
+                    <div class="stat-value">8.15x</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <h2>📊 Statistiques Détaillées - Documents</h2>
+            <table>
+                <tr>
+                    <th>Métrique</th>
+                    <th>Nombre de Mots</th>
+                    <th>Nombre de Phrases</th>
+                </tr>
+                <tr>
+                    <td>Moyenne</td>
+                    <td>2053.79</td>
+                    <td>83.15</td>
+                </tr>
+                <tr>
+                    <td>Médiane</td>
+                    <td>1525.50</td>
+                    <td>61.00</td>
+                </tr>
+                <tr>
+                    <td>Minimum</td>
+                    <td>0</td>
+                    <td>0</td>
+                </tr>
+                <tr>
+                    <td>Maximum</td>
+                    <td>136595</td>
+                    <td>5088</td>
+                </tr>
+                <tr>
+                    <td>Écart-type</td>
+                    <td>2467.53</td>
+                    <td>104.37</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="stat-card">
+            <h2>📝 Statistiques Détaillées - Résumés</h2>
+            <table>
+                <tr>
+                    <th>Métrique</th>
+                    <th>Nombre de Mots</th>
+                    <th>Nombre de Phrases</th>
+                </tr>
+                <tr>
+                    <td>Moyenne</td>
+                    <td>250.63</td>
+                    <td>9.75</td>
+                </tr>
+                <tr>
+                    <td>Médiane</td>
+                    <td>253.00</td>
+                    <td>9.00</td>
+                </tr>
+                <tr>
+                    <td>Minimum</td>
+                    <td>40</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>Maximum</td>
+                    <td>815</td>
+                    <td>38</td>
+                </tr>
+                <tr>
+                    <td>Écart-type</td>
+                    <td>79.56</td>
+                    <td>3.54</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="stat-card">
+            <h2>🔤 Top 20 Mots les Plus Fréquents</h2>
+            <table>
+                <tr>
+                    <th>Rang</th>
+                    <th>Mot (Documents)</th>
+                    <th>Fréquence</th>
+                    <th>Mot (Résumés)</th>
+                    <th>Fréquence</th>
+                </tr>
+    
+                <tr>
+                    <td>1</td>
+                    <td>the</td>
+                    <td>1,042,404</td>
+                    <td>the</td>
+                    <td>130,278</td>
+                </tr>
+        
+                <tr>
+                    <td>2</td>
+                    <td>to</td>
+                    <td>487,614</td>
+                    <td>a</td>
+                    <td>58,333</td>
+                </tr>
+        
+                <tr>
+                    <td>3</td>
+                    <td>of</td>
+                    <td>456,963</td>
+                    <td>to</td>
+                    <td>56,109</td>
+                </tr>
+        
+                <tr>
+                    <td>4</td>
+                    <td>a</td>
+                    <td>431,597</td>
+                    <td>and</td>
+                    <td>46,489</td>
+                </tr>
+        
+                <tr>
+                    <td>5</td>
+                    <td>and</td>
+                    <td>427,167</td>
+                    <td>of</td>
+                    <td>45,999</td>
+                </tr>
+        
+                <tr>
+                    <td>6</td>
+                    <td>in</td>
+                    <td>371,508</td>
+                    <td>in</td>
+                    <td>41,004</td>
+                </tr>
+        
+                <tr>
+                    <td>7</td>
+                    <td>that</td>
+                    <td>210,012</td>
+                    <td>that</td>
+                    <td>25,333</td>
+                </tr>
+        
+                <tr>
+                    <td>8</td>
+                    <td>for</td>
+                    <td>163,833</td>
+                    <td>for</td>
+                    <td>19,232</td>
+                </tr>
+        
+                <tr>
+                    <td>9</td>
+                    <td>on</td>
+                    <td>158,511</td>
+                    <td>is</td>
+                    <td>17,748</td>
+                </tr>
+        
+                <tr>
+                    <td>10</td>
+                    <td>is</td>
+                    <td>146,758</td>
+                    <td>on</td>
+                    <td>17,534</td>
+                </tr>
+        
+                <tr>
+                    <td>11</td>
+                    <td>was</td>
+                    <td>144,993</td>
+                    <td>was</td>
+                    <td>17,059</td>
+                </tr>
+        
+                <tr>
+                    <td>12</td>
+                    <td>with</td>
+                    <td>120,719</td>
+                    <td>he</td>
+                    <td>14,861</td>
+                </tr>
+        
+                <tr>
+                    <td>13</td>
+                    <td>he</td>
+                    <td>116,782</td>
+                    <td>with</td>
+                    <td>13,806</td>
+                </tr>
+        
+                <tr>
+                    <td>14</td>
+                    <td>as</td>
+                    <td>102,600</td>
+                    <td>as</td>
+                    <td>12,136</td>
+                </tr>
+        
+                <tr>
+                    <td>15</td>
+                    <td>at</td>
+                    <td>100,154</td>
+                    <td>it</td>
+                    <td>12,048</td>
+                </tr>
+        
+                <tr>
+                    <td>16</td>
+                    <td>it</td>
+                    <td>93,138</td>
+                    <td>at</td>
+                    <td>11,542</td>
+                </tr>
+        
+                <tr>
+                    <td>17</td>
+                    <td>from</td>
+                    <td>85,176</td>
+                    <td>his</td>
+                    <td>11,325</td>
+                </tr>
+        
+                <tr>
+                    <td>18</td>
+                    <td>his</td>
+                    <td>84,729</td>
+                    <td>but</td>
+                    <td>9,949</td>
+                </tr>
+        
+                <tr>
+                    <td>19</td>
+                    <td>by</td>
+                    <td>83,212</td>
+                    <td>be</td>
+                    <td>9,819</td>
+                </tr>
+        
+                <tr>
+                    <td>20</td>
+                    <td>have</td>
+                    <td>78,558</td>
+                    <td>from</td>
+                    <td>9,221</td>
+                </tr>
+        
+            </table>
+        </div>
+        
+        <div class="image-container">
+            <h2>📊 Visualisations</h2>
+            <h3>Distribution des Longueurs</h3>
+            <img src="distribution_lengths.png" alt="Distribution des longueurs">
+            
+            <h3>Mots les Plus Fréquents</h3>
+            <img src="word_frequency.png" alt="Fréquence des mots">
+            
+            <h3>Nuages de Mots</h3>
+            <img src="wordclouds.png" alt="Nuages de mots">
+            
+            <h3>Corrélations</h3>
+            <img src="correlations.png" alt="Corrélations">
+            
+            <h3>Analyse par Quantiles</h3>
+            <img src="quantile_analysis.png" alt="Analyse par quantiles">
+        </div>
+        
+        <div class="stat-card">
+            <h2>💡 Conclusions et Recommandations</h2>
+            <ul>
+                <li><strong>Dataset bien équilibré</strong>: Les documents et résumés suivent des distributions cohérentes</li>
+                <li><strong>Ratio de compression stable</strong>: ~{df['compression_ratio'].mean():.2f}x en moyenne</li>
+                <li><strong>Longueur cible pour le modèle</strong>: 
+                    <ul>
+                        <li>Documents: max_length ~2500 tokens</li>
+                        <li>Résumés: max_length ~300 tokens</li>
+                    </ul>
+                </li>
+                <li><strong>Vocabulaire riche</strong>: {len(doc_word_freq):,} mots uniques dans les documents</li>
+                <li><strong>Prêt pour l'entraînement</strong>: Les données sont nettoyées et bien structurées</li>
+            </ul>
+        </div>
+        
+        <footer style="text-align: center; margin-top: 50px; padding: 20px; color: #7f8c8d;">
+            <p>Rapport généré le {pd.Timestamp.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
+            <p>Dataset: Multi-News | Nombre d'exemples analysés: {len(df):,}</p>
+        </footer>
+    </body>
+    </html>
+    

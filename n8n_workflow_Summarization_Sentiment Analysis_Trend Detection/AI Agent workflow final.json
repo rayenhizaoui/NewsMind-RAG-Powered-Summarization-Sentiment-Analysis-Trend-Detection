@@ -1,0 +1,506 @@
+{
+  "name": "AI Agent workflow final",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://www.theverge.com/rss/index.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedReadTool",
+      "typeVersion": 1.2,
+      "position": [
+        -4400,
+        800
+      ],
+      "id": "7febc10d-90ce-4329-90fb-a9a2ca0185c4",
+      "name": "Get Tech News"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Reads the news",
+        "url": "=https://feeds.bbci.co.uk/news/world/rss.xml",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedReadTool",
+      "typeVersion": 1.2,
+      "position": [
+        -4272,
+        800
+      ],
+      "id": "9424428d-45e2-4085-99f6-ee223802ba5a",
+      "name": "Get World News"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Summarize world news and tech news from the last 24 hours. \nSkip your comments. \nThe titles should be \"World news:\" and \"Tech news:\" \nLimit to 10 bullet points. \nToday is {{ $today }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -4480,
+        576
+      ],
+      "id": "99bed296-3855-4d89-b983-f30539cfa775",
+      "name": "AI Summary Agent",
+      "notesInFlow": true,
+      "notes": "Double-click to open"
+    },
+    {
+      "parameters": {
+        "content": "### ✅ This test workflow is ready to use:\nHover over here and click the orange \"Execute workflow\" button below.\n",
+        "height": 240,
+        "width": 400,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -4912,
+        496
+      ],
+      "id": "e664273f-63c6-4f12-804a-0fcd99c294cb",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4752,
+        576
+      ],
+      "id": "e6618880-9281-4d92-91ff-c9a000429b7d",
+      "name": "Manual execution"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "85b5c530-2c13-4424-ab83-05979bc879a5",
+              "name": "output",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4064,
+        576
+      ],
+      "id": "f0a79856-ddcf-404b-95a7-a9bf882697ff",
+      "name": "Output (News summary)",
+      "notesInFlow": true,
+      "notes": "Double-click to open"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -4528,
+        800
+      ],
+      "id": "9d8d9cb4-389d-4cd4-82ac-06775504d3ee",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7naBPq7SdfQcrTU4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the sentiment of the following news summary. Provide an overall sentiment (positive, negative, or neutral) and a brief explanation. News summary: {{ $json.output }}",
+        "options": {}
+      },
+      "id": "c1023018-12c6-4276-8e24-d53e4daf3bc8",
+      "name": "AI Sentiment Analysis Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -3840,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "173a3b21-b685-4fa5-9d5d-562af03d1a9c",
+      "name": "Google Gemini Model for Sentiment",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -3776,
+        1120
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7naBPq7SdfQcrTU4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "sentiment_analysis",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "621cfad7-320e-409c-83d0-520f399f4d6c",
+      "name": "Output (Sentiment Analysis)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3488,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "f65c7aca-8831-4448-9ab3-fcbd1c003152",
+      "name": "Merge News and Sentiment",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -3264,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Based on the news summary and sentiment analysis provided, identify the top 3-5 emerging trends. For each trend, provide: 1) Trend name, 2) Brief description, 3) Potential impact. News summary: {{ $('Output (News summary)').item.json.output }}. Sentiment analysis: {{ $('Output (Sentiment Analysis)').item.json.sentiment_analysis }}",
+        "options": {}
+      },
+      "id": "43bed88a-421d-494a-ae54-430e79e77479",
+      "name": "AI Trend Detection Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        -3040,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "9fdd83f5-dbd2-4d25-87b9-2197f488aa6a",
+      "name": "Google Gemini Model for Trends",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2976,
+        992
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7naBPq7SdfQcrTU4",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "trend_detection",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b31a6a7-6f5f-4763-89bc-5f474e974d36",
+      "name": "Output (Trend Detection)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2688,
+        768
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "888df252-b65f-4dfb-a53d-7ea441d2ebe5",
+      "name": "Merge All Outputs",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -3264,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "document_title",
+              "value": "=News Analysis Report - {{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "document_content",
+              "value": "=# News Summary\n\n{{ $('Output (News summary)').item.json.output }}\n\n---\n\n# Sentiment Analysis\n\n{{ $('Output (Sentiment Analysis)').item.json.sentiment_analysis }}\n\n---\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5b6e6cbc-4abb-4eae-9657-8556b4f1d789",
+      "name": "Format Document Content",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2976,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/12RSSJ3yMjolnryHhRyz13IjWtWw3_khoMiZqiRMncTI/edit?tab=t.0",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "=The summary is : -------\n{{ $('Output (News summary)').item.json.output }}\n\nThe Sentiment is : ------\n{{ $('Output (Sentiment Analysis)').item.json.sentiment_analysis }}"
+            }
+          ]
+        }
+      },
+      "id": "990fdbbe-4c96-477e-83c7-6b88ce21870f",
+      "name": "Create Google Doc",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -2688,
+        464
+      ],
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "AjPHVmQju9fxajWB",
+          "name": "Google Docs account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Tech News": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Summary Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get World News": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Summary Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Summary Agent": {
+      "main": [
+        [
+          {
+            "node": "Output (News summary)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual execution": {
+      "main": [
+        [
+          {
+            "node": "AI Summary Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output (News summary)": {
+      "main": [
+        [
+          {
+            "node": "AI Sentiment Analysis Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge News and Sentiment",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge All Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Summary Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model for Sentiment": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Sentiment Analysis Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Sentiment Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Output (Sentiment Analysis)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output (Sentiment Analysis)": {
+      "main": [
+        [
+          {
+            "node": "Merge News and Sentiment",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge All Outputs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge News and Sentiment": {
+      "main": [
+        [
+          {
+            "node": "AI Trend Detection Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model for Trends": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Trend Detection Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Trend Detection Agent": {
+      "main": [
+        [
+          {
+            "node": "Output (Trend Detection)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Outputs": {
+      "main": [
+        [
+          {
+            "node": "Format Document Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Document Content": {
+      "main": [
+        [
+          {
+            "node": "Create Google Doc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "5d403917-dd4a-455c-a515-494c2785654b",
+  "meta": {
+    "templateId": "ready-to-run-ai-workflow-v3",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "63245cd5d466c927e4f8546c14fe329d7944df6b9bbfb81058749dbba9e8a9c6"
+  },
+  "id": "05VzKnPeq45FEjU2",
+  "tags": []
+}
